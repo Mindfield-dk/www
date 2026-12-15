@@ -7,6 +7,8 @@ export interface Demo {
   repo?: string
   // A page on this site with desktop downloads, shown as a secondary "Download" link
   download?: string
+  // A page on this site that presents the project, shown as a secondary "Learn more" link
+  about?: string
 }
 
 export const demos: Demo[] = [
@@ -15,7 +17,8 @@ export const demos: Demo[] = [
     url: 'https://modelforge.mindfield.dk/',
     description: 'A lightweight, scriptable modeling tool for creating and managing enterprise architecture diagrams. Fully compatible with ArchiMate standards.',
     tags: ['archimate'],
-    download: '/modelforge'
+    about: '/modelforge',
+    download: '/modelforge/download'
   },
   {
     name: 'Polaris',
