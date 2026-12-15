@@ -20,7 +20,7 @@
         "@cloudflare/workers-types": "^5.20261210.1",
         "@nuxt/devtools": "^4.3.0",
         "@nuxt/eslint": "^1.17.0",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "eslint": "^10.17.0",
         "markdownlint-cli": "^0.50.1",
         "nitropack": "^2.13.6",
