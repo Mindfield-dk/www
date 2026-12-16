@@ -36,6 +36,12 @@
         "unsplash-js": "^8.0.1"
     },
     "overrides": {
-        "readdir-glob": "^4.0.0"
+        "readdir-glob": {
+            ".": "^4.0.0",
+            "minimatch": "^11.0.10"
+        },
+        "@mapbox/node-pre-gyp": {
+            "tar": "^8.1.9"
+        }
     }
 }
