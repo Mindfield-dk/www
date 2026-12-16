@@ -82,6 +82,16 @@
                 />
                 <!-- Raised above the card's full-size link overlay so it stays clickable -->
                 <UButton
+                  v-if="demo.about"
+                  :to="demo.about"
+                  label="Learn more"
+                  icon="i-lucide-info"
+                  color="neutral"
+                  variant="outline"
+                  size="sm"
+                  class="relative z-[1]"
+                />
+                <UButton
                   v-if="demo.download"
                   :to="demo.download"
                   label="Download"
