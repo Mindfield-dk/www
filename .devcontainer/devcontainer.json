@@ -1,9 +1,9 @@
 // See https://aka.ms/devcontainer.json for the format.
 {
 	"name": "www",
-	// Node 24 on Debian trixie, pinned so a rebuild doesn't silently move to a new Debian release. package.json engines
-	// allow any 24.x >= 24.15.0 (CI and .nvmrc use 24.15.0). Includes git and jq.
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:24-trixie",
+	// Node 26 on Debian trixie, pinned so a rebuild doesn't silently move to a new Debian release. package.json engines
+	// allow any 26.x >= 26.15.0 (CI and .nvmrc use 26.15.0). Includes git and jq.
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:26-trixie",
 	"features": {
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
@@ -19,9 +19,17 @@
 		// Skip Nuxt's interactive telemetry prompt.
 		"NUXT_TELEMETRY_DISABLED": "1"
 	},
-	// Volumes are created root-owned, so hand them to the node user first. Playwright is installed globally with
-	// Chromium and its system libraries, so the app can be driven headlessly.
-	"postCreateCommand": "sudo chown -R node:node /home/node/.claude \"${containerWorkspaceFolder}/node_modules\" && npm install --global @anthropic-ai/claude-code playwright && playwright install --with-deps chromium && npm ci",
+	// The native Claude Code installer puts its binary in ~/.local/bin.
+	"remoteEnv": {
+		"PATH": "${containerEnv:PATH}:/home/node/.local/bin"
+	},
+	// Tooling, run once when the container is created. Volumes start out root-owned at the top level only (their contents
+	// are created by node), so a non-recursive chown is enough. Claude Code uses the native installer, which keeps itself
+	// up to date.
+	"onCreateCommand": "sudo chown node:node /home/node/.claude \"${containerWorkspaceFolder}/node_modules\" && curl -fsSL https://claude.ai/install.sh | bash",
+	// Project dependencies, re-run when the content changes. Playwright is a devDependency (so Dependabot bumps it); only
+	// the headless Chromium shell and its system libraries are installed, as the container has no display.
+	"updateContentCommand": "npm ci && npx playwright install --with-deps --only-shell chromium",
 	"forwardPorts": [3000],
 	"portsAttributes": {
 		"3000": {
@@ -36,8 +44,7 @@
 				"dbaeumer.vscode-eslint",
 				"bradlc.vscode-tailwindcss",
 				"DavidAnson.vscode-markdownlint",
-				"usernamehw.errorlens",
-				"medo64.render-crlf"
+				"github.vscode-github-actions"
 			]
 		}
 	}

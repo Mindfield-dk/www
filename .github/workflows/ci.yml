@@ -3,10 +3,8 @@ name: 🔨 CI
 on:
   push:
     branches:
-      - '**'
+      - development
   pull_request:
-    branches:
-      - '**'
   workflow_dispatch:
 
 permissions:
@@ -21,42 +19,22 @@ jobs:
   check:
     name: 🔍 Check and Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.15.0'
+          node-version-file: .nvmrc
           cache: 'npm'
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=moderate
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run checks
         run: npm run check
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: dist
-          path: dist
-          if-no-files-found: error
-          retention-days: 7
-
-  security:
-    name: 🔒 Production Dependency Audit
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '24.15.0'
-          package-manager-cache: false
-
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=moderate

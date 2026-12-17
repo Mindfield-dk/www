@@ -4,17 +4,24 @@ updates:
 - package-ecosystem: npm
   directory: '/'
   schedule:
-    interval: daily
-    time: '00:00'
+    interval: weekly
+  cooldown:
+    default-days: 3
   open-pull-requests-limit: 10
-  reviewers:
-    - localgod
   assignees:
     - localgod
   commit-message:
     prefix: fix
     prefix-development: chore
     include: scope
+  groups:
+    # One PR per week for non-breaking updates, so lock file changes never conflict
+    production:
+      dependency-type: production
+      update-types: ['minor', 'patch']
+    development:
+      dependency-type: development
+      update-types: ['minor', 'patch']
   ignore:
     # TypeScript 7 breaks vue-tsc and typescript-eslint; stay on 6.x until they support it
     - dependency-name: typescript
@@ -23,14 +30,14 @@ updates:
 - package-ecosystem: github-actions
   directory: '/'
   schedule:
-    interval: daily
-    time: '00:00'
-  open-pull-requests-limit: 10
-  reviewers:
-    - localgod
+    interval: weekly
+  cooldown:
+    default-days: 3
   assignees:
     - localgod
   commit-message:
     prefix: fix
-    prefix-development: chore
     include: scope
+  groups:
+    actions:
+      patterns: ['*']
