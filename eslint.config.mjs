@@ -9,8 +9,5 @@ export default withNuxt(
         ignores: ['index']
       }]
     }
-  },
-  {
-    ignores: ['unsplashUtil.mjs']
   }
 )

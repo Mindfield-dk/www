@@ -21,13 +21,12 @@ and Nuxt UI, featuring a beautiful card-based layout with dark mode support.
 - **Icons:** [Heroicons](https://heroicons.com/) - Beautiful hand-crafted SVG icons
 - **API Integration:**
   - [Octokit](https://github.com/octokit/rest.js) - GitHub REST API client
-  - [Unsplash](https://unsplash.com/developers) - Photo API (optional)
 - **Deployment:** [Cloudflare Pages](https://pages.cloudflare.com/)
 - **Development:** TypeScript, ESLint, Gitpod
 
 ## 📋 Prerequisites
 
-- Node.js 24.11+
+- Node.js 26.15+ (see `.nvmrc`)
 - npm (comes with Node.js)
 - GitHub Personal Access Token (for fetching repositories)
 
@@ -52,7 +51,6 @@ and Nuxt UI, featuring a beautiful card-based layout with dark mode support.
 
    ```env
    NUXT_GITHUB_TOKEN=your_github_personal_access_token
-   NUXT_UNSPLASH_ACCESS_KEY=your_unsplash_access_key (optional)
    ```
 
       To get a GitHub token:
@@ -92,14 +90,15 @@ npm run preview
 
 ## 📦 Deployment
 
-This project is configured for deployment on Cloudflare Pages:
+The site deploys to the `mindfield` Cloudflare Pages project, which builds every push from GitHub:
+`development` goes to production (mindfield.dk) and every other branch gets a preview deployment.
 
-1. Connect your GitHub repository to Cloudflare Pages
-2. Set the build command: `npm run build`
-3. Set the build output directory: `dist`
-4. Add environment variables in Cloudflare Pages settings:
-   - `NUXT_GITHUB_TOKEN`
-   - `NUXT_UNSPLASH_ACCESS_KEY` (if used)
+- **Build:** `npm run build`, output in `dist`. Pages picks the Node version from `.nvmrc`.
+- **Runtime configuration:** `wrangler.jsonc` holds the compatibility date and flags, the `CACHE` KV
+  binding (a separate namespace for preview). While the file exists, the dashboard can't change these
+  settings, so change them in the file.
+- **Secrets:** `NUXT_GITHUB_TOKEN` is set for production in the Pages dashboard. Preview deployments run
+  without it and use GitHub's unauthenticated API limit.
 
 The `nitro.preset` is set to `cloudflare_pages` in `nuxt.config.ts`.
 
@@ -160,7 +159,6 @@ npm run lintfix
 │       ├── github/          # GitHub API integration
 │       │   ├── repos.ts     # Fetch repositories
 │       │   └── Repository.ts
-│       └── photos.ts        # Unsplash integration
 ├── public/                  # Static files
 ├── nuxt.config.ts          # Nuxt configuration
 ├── tsconfig.json           # TypeScript configuration
