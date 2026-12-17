@@ -21,7 +21,6 @@ and Nuxt UI, featuring a beautiful card-based layout with dark mode support.
 - **Icons:** [Heroicons](https://heroicons.com/) - Beautiful hand-crafted SVG icons
 - **API Integration:**
   - [Octokit](https://github.com/octokit/rest.js) - GitHub REST API client
-  - [Unsplash](https://unsplash.com/developers) - Photo API (optional)
 - **Deployment:** [Cloudflare Pages](https://pages.cloudflare.com/)
 - **Development:** TypeScript, ESLint, Gitpod
 
@@ -52,7 +51,6 @@ and Nuxt UI, featuring a beautiful card-based layout with dark mode support.
 
    ```env
    NUXT_GITHUB_TOKEN=your_github_personal_access_token
-   NUXT_UNSPLASH_ACCESS_KEY=your_unsplash_access_key (optional)
    ```
 
       To get a GitHub token:
@@ -99,9 +97,7 @@ The site deploys to the `mindfield` Cloudflare Pages project, which builds every
 - **Runtime configuration:** `wrangler.jsonc` holds the compatibility date and flags, the `CACHE` KV
   binding (a separate namespace for preview) and `NPM_VERSION`. While the file exists, the dashboard
   can't change these settings, so change them in the file.
-- **Secrets** are set per environment (production and preview) in the Pages dashboard:
-  - `NUXT_GITHUB_TOKEN`
-  - `NUXT_UNSPLASH_ACCESS_KEY` (only for `/api/photos`)
+- **Secrets** are set per environment (production and preview) in the Pages dashboard: `NUXT_GITHUB_TOKEN`
 
 The `nitro.preset` is set to `cloudflare_pages` in `nuxt.config.ts`.
 
@@ -162,7 +158,6 @@ npm run lintfix
 │       ├── github/          # GitHub API integration
 │       │   ├── repos.ts     # Fetch repositories
 │       │   └── Repository.ts
-│       └── photos.ts        # Unsplash integration
 ├── public/                  # Static files
 ├── nuxt.config.ts          # Nuxt configuration
 ├── tsconfig.json           # TypeScript configuration

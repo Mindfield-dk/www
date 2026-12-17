@@ -1,6 +1,6 @@
 // Cloudflare Pages configuration for the mindfield project. While this file exists it is the source of truth:
-// the dashboard shows these settings but no longer lets you edit them. Secrets (NUXT_GITHUB_TOKEN,
-// NUXT_UNSPLASH_ACCESS_KEY) are not kept here; set them per environment in the dashboard.
+// the dashboard shows these settings but no longer lets you edit them. Secrets (NUXT_GITHUB_TOKEN) are not
+// kept here; set them per environment in the dashboard.
 {
   "name": "mindfield",
   "pages_build_output_dir": "./dist",
