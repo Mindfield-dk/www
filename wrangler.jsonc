@@ -1,0 +1,23 @@
+// Cloudflare Pages configuration for the mindfield project. While this file exists it is the source of truth:
+// the dashboard shows these settings but no longer lets you edit them. Secrets (NUXT_GITHUB_TOKEN,
+// NUXT_UNSPLASH_ACCESS_KEY) are not kept here; set them per environment in the dashboard.
+{
+  "name": "mindfield",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Pages only applies env.production and env.preview. Bindings and vars are not inherited, so each
+  // environment lists all of them.
+  "env": {
+    "production": {
+      // Nitro's cache storage (see nitro.storage in nuxt.config.ts)
+      "kv_namespaces": [{ "binding": "CACHE", "id": "10a175fe305742ae9e303d29f2e15a69" }],
+      "vars": { "NPM_VERSION": "11.20.0" }
+    },
+    "preview": {
+      // A separate namespace, so preview builds never write into the production cache
+      "kv_namespaces": [{ "binding": "CACHE", "id": "8a173c1a9d924dacad54ec6425801db8" }],
+      "vars": { "NPM_VERSION": "11.20.0" }
+    }
+  }
+}
