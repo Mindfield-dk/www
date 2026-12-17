@@ -95,9 +95,10 @@ The site deploys to the `mindfield` Cloudflare Pages project, which builds every
 
 - **Build:** `npm run build`, output in `dist`. Pages picks the Node version from `.nvmrc`.
 - **Runtime configuration:** `wrangler.jsonc` holds the compatibility date and flags, the `CACHE` KV
-  binding (a separate namespace for preview) and `NPM_VERSION`. While the file exists, the dashboard
-  can't change these settings, so change them in the file.
-- **Secrets** are set per environment (production and preview) in the Pages dashboard: `NUXT_GITHUB_TOKEN`
+  binding (a separate namespace for preview). While the file exists, the dashboard can't change these
+  settings, so change them in the file.
+- **Secrets:** `NUXT_GITHUB_TOKEN` is set for production in the Pages dashboard. Preview deployments run
+  without it and use GitHub's unauthenticated API limit.
 
 The `nitro.preset` is set to `cloudflare_pages` in `nuxt.config.ts`.
 
