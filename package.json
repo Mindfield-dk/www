@@ -30,7 +30,7 @@
         "vue-tsc": "^3.4.3"
     },
     "dependencies": {
-        "@iconify-json/lucide": "^1.2.168",
+        "@iconify-json/lucide": "^1.2.169",
         "@iconify-json/simple-icons": "^1.2.107",
         "@nuxt/ui": "^4.13.3",
         "@octokit/rest": "^22.0.1"
